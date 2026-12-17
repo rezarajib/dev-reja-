@@ -16,7 +16,9 @@ function shopHref(category?: string, query?: string) {
 }
 
 function categoryHref(category: (typeof directoryCategories)[number]) {
+  if (category.slug) return `/categories/${category.slug}`;
   if (category.kind === "anchor") return category.href ?? "/shops";
+  if (category.kind === "all") return "/shops";
   if (category.kind === "area") return `${shopHref(undefined, category.query)}#shops-listing-section`;
   return `${shopHref(category.kind === "shop" ? category.label : undefined)}#shops-listing-section`;
 }
@@ -82,9 +84,10 @@ export function DirectoryDiscoverySection() {
                 key={category.id}
                 href={categoryHref(category)}
                 onClick={(event) => {
-                  if (pathname !== "/shops" || category.kind === "anchor") return;
+                  const href = categoryHref(category);
+                  if (pathname !== "/shops" || category.kind === "anchor" || !href.startsWith("/shops")) return;
                   event.preventDefault();
-                  router.push(categoryHref(category), { scroll: false });
+                  router.push(href, { scroll: false });
                   window.requestAnimationFrame(() => {
                     document.getElementById("shops-listing-section")?.scrollIntoView({
                       behavior: "smooth",

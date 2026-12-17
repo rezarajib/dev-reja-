@@ -46,7 +46,7 @@ export function Navbar({
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white shadow-sm">
-      <div ref={navbarRef} className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2 sm:px-6">
+      <div ref={navbarRef} className="mx-auto flex w-full max-w-7xl min-w-0 flex-wrap items-center gap-x-2 gap-y-2 px-3 py-2 lg:flex-nowrap">
         <div className="flex w-full min-w-0 items-center justify-between gap-2 lg:w-auto lg:shrink-0">
           <Link href="/" className="flex min-w-0 items-center gap-2.5">
             <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-lg font-black text-white">A</span>
@@ -75,20 +75,20 @@ export function Navbar({
           open={openPanel === "search"}
           onOpen={() => setOpenPanel("search")}
           onClose={() => setOpenPanel(null)}
-          className="order-3 w-full lg:order-none lg:min-w-[220px] lg:flex-1"
+          className="order-3 w-full min-w-0 lg:order-none lg:w-auto lg:min-w-[180px] lg:max-w-md lg:flex-1"
         />
 
-        <nav aria-label="দ্রুত লিংক" className="order-4 flex w-full flex-wrap items-center gap-2 lg:order-none lg:w-auto lg:flex-1 lg:justify-end">
+        <nav aria-label="দ্রুত লিংক" className="order-4 flex w-full flex-wrap items-center gap-2 lg:order-none lg:w-auto lg:flex-none lg:flex-nowrap lg:justify-end lg:gap-1">
           {siteConfig.navigation.map((item, index) => {
             const { Icon, color } = actions[index] ?? actions[2];
             return (
-              <Link key={item.href} href={item.href} className={`inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-xs font-semibold transition ${color}`}>
-                <Icon size={15} /> {item.label}
+              <Link key={item.href} href={item.href} className={`inline-flex h-8 shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs font-semibold transition ${color}`}>
+                <Icon size={14} /> {item.label}
               </Link>
             );
           })}
-          <Link href="/shops?addShop=1" className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-emerald-600 px-3 text-xs font-bold text-white transition hover:bg-emerald-700">
-            <Plus size={15} /> ফ্রি লিস্টিং
+          <Link href="/shops?addShop=1" className="inline-flex h-8 shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-emerald-600 px-2.5 py-1.5 text-xs font-bold text-white transition hover:bg-emerald-700">
+            <Plus size={14} /> ফ্রি লিস্টিং
           </Link>
         </nav>
       </div>

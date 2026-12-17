@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ChevronDown, ChevronRight, Plus, Store } from "lucide-react";
+import { ChevronRight, Plus, Store } from "lucide-react";
 import { Button } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { emptyShopLocation, locationParts, normalizeWard } from "@/data/bangladeshLocations";
@@ -31,6 +31,30 @@ function normalizeText(value: string) {
   return value.toLocaleLowerCase().replace(/ঔষধ/g, "ওষুধ").replace(/\s+/g, " ").trim();
 }
 
+const searchConnectors = new Set(["ও", "এন্ড", "এবং", "and", "or"]);
+
+function getSearchTerms(value: string) {
+  return normalizeText(value)
+    .split(/[\s,،&-]+/)
+    .filter((term) => term && !searchConnectors.has(term));
+}
+
+function getShopSearchableText(shop: ShopProfile) {
+  return normalizeText([
+    shop.shopName,
+    shop.category,
+    shop.subcategory ?? "",
+    shop.description ?? shop.note,
+    ...shop.tags ?? [],
+    shop.ownerName,
+    shop.bazaarName,
+    ...shop.products ?? [],
+    ...shop.services ?? [],
+    ...shop.serviceHighlights,
+    ...locationParts(shop),
+  ].join(" "));
+}
+
 export function ShopDirectorySection({
   initialFilters = {},
 }: {
@@ -53,6 +77,7 @@ export function ShopDirectorySection({
   const [isQuickLocationSelected, setIsQuickLocationSelected] = useState(
     Boolean(initialFilters.area && getDirectoryLocation(initialFilters.area)),
   );
+  const [selectedArea, setSelectedArea] = useState(initialFilters.area ?? "all");
   const [locationFilter, setLocationFilter] = useState<ShopLocation>(
     () => getDirectoryLocation(initialFilters.area ?? "") ?? emptyShopLocation,
   );
@@ -86,10 +111,10 @@ export function ShopDirectorySection({
     return () => window.cancelAnimationFrame(frame);
   }, [initialFilters.category]);
 
-  const visibleShops = useMemo(() => {
-    const searchTerms = normalizeText(query).split(/[\s,،-]+/).filter(Boolean);
+  const { visibleShops, queryFallback } = useMemo(() => {
+    const searchTerms = getSearchTerms(query);
     const subcategoryTerms = normalizeText(subcategory).split(/[\s,،-]+/).filter(Boolean);
-    return snapshot.profiles.filter((shop) => {
+    const scopedShops = snapshot.profiles.filter((shop) => {
       if (category !== "সব ক্যাটাগরি" && shop.category !== category) return false;
       if (openOnly && getShopOpenStatus(shop.openingHours, shop.openStatus, currentTime) !== "খোলা") return false;
       if (verifiedOnly && !(shop.isVerified ?? shop.isVerifiedOwner)) return false;
@@ -105,28 +130,28 @@ export function ShopDirectorySection({
         return shop[key] === locationFilter[key];
       });
       if (!locationMatches) return false;
-      const searchable = normalizeText([
-        shop.shopName,
-        shop.ownerName,
-        shop.bazaarName,
-        shop.category,
-        shop.description ?? shop.note,
-        ...shop.products ?? [],
-        ...shop.services ?? [],
-        ...shop.tags ?? [],
-        ...shop.serviceHighlights,
-        ...locationParts(shop),
-      ].join(" "));
-      return searchTerms.every((term) => searchable.includes(term)) &&
-        (!subcategoryTerms.length || subcategoryTerms.some((term) => searchable.includes(term)));
-    }).sort((a, b) =>
+      const searchable = getShopSearchableText(shop);
+      return !subcategoryTerms.length || subcategoryTerms.some((term) => searchable.includes(term));
+    });
+    const matchingShops = scopedShops.filter((shop) => {
+      const searchable = getShopSearchableText(shop);
+      return !searchTerms.length || searchTerms.some((term) => searchable.includes(term));
+    });
+    const queryFallback = category !== "সব ক্যাটাগরি" &&
+      searchTerms.length > 0 &&
+      matchingShops.length === 0 &&
+      scopedShops.length > 0;
+    const shops = (queryFallback ? scopedShops : matchingShops).sort((a, b) =>
       Number(Boolean(b.isFeatured)) - Number(Boolean(a.isFeatured)) ||
       Number(Boolean(b.isVerified || b.isVerifiedOwner)) - Number(Boolean(a.isVerified || a.isVerifiedOwner)),
     );
+    return { visibleShops: shops, queryFallback };
   }, [snapshot.profiles, category, query, subcategory, locationFilter, openOnly, verifiedOnly, featuredOnly, currentTime]);
 
   const subcategoryOptions = category === "সব ক্যাটাগরি" ? [] : categorySubcategories[category] ?? [];
   const chatMessages = snapshot.messages.filter((message) => message.shopId === chatShop?.id);
+  const hasActiveFilters = category !== "সব ক্যাটাগরি" || Boolean(query.trim() || subcategory) ||
+    openOnly || verifiedOnly || featuredOnly || Object.values(locationFilter).some(Boolean);
 
   function resetFilters() {
     setLocationFilter(emptyShopLocation);
@@ -134,6 +159,7 @@ export function ShopDirectorySection({
     setCategory("সব ক্যাটাগরি");
     setSubcategory("");
     setIsQuickLocationSelected(false);
+    setSelectedArea("all");
     setOpenOnly(false);
     setVerifiedOnly(false);
     setFeaturedOnly(false);
@@ -150,12 +176,16 @@ export function ShopDirectorySection({
   function selectCategory(nextCategory: ShopCategory) {
     setCategory(nextCategory);
     setSubcategory("");
-    if (!isQuickLocationSelected) setLocationFilter(emptyShopLocation);
+    if (!isQuickLocationSelected) {
+      setLocationFilter(emptyShopLocation);
+      setSelectedArea("all");
+    }
   }
 
-  function selectQuickLocation(location: ShopLocation | null) {
+  function selectQuickLocation(location: ShopLocation | null, value: string) {
     setLocationFilter(location ?? emptyShopLocation);
     setIsQuickLocationSelected(Boolean(location));
+    setSelectedArea(value);
     setQuery("");
     setSubcategory("");
     setCategory("সব ক্যাটাগরি");
@@ -171,6 +201,7 @@ export function ShopDirectorySection({
       unionOrPourashava: locationFilter.unionOrPourashava,
     });
     setIsQuickLocationSelected(false);
+    setSelectedArea("custom");
     setQuery("");
     setSubcategory("");
     setCategory("সব ক্যাটাগরি");
@@ -204,12 +235,12 @@ export function ShopDirectorySection({
   }
 
   return (
-    <section id="shops-listing-section" className="scroll-mt-20 bg-slate-50 px-4 py-4 sm:px-6 sm:py-6">
+    <section id="shops-listing-section" className="scroll-mt-20 bg-slate-50 px-4 py-2 sm:px-6">
       <span id="shops" className="scroll-mt-20" />
-      <div className="mx-auto max-w-7xl space-y-4">
-        <motion.header initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
+      <div className="mx-auto max-w-7xl space-y-2">
+        <motion.header initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="flex flex-col justify-between gap-2 md:flex-row md:items-end">
           <div>
-            <nav aria-label="Breadcrumb" className="mb-2 flex flex-wrap items-center gap-1 text-xs text-slate-500">
+            <nav aria-label="Breadcrumb" className="mb-1 flex flex-wrap items-center gap-1 text-xs text-slate-500">
               {shopDirectoryUi.breadcrumb.map((item, index) => (
                 <span key={item} className="inline-flex items-center gap-1">
                   {index === 0
@@ -219,24 +250,24 @@ export function ShopDirectorySection({
                 </span>
               ))}
             </nav>
-            <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900"><Store className="text-emerald-700" size={23} />{shopDirectoryUi.pageTitle}</h1>
+            <h1 className="flex items-center gap-2 text-xl font-bold text-slate-900"><Store className="text-emerald-700" size={21} />{shopDirectoryUi.pageTitle}</h1>
           </div>
           <Button onClick={() => openNewProfile()} className="bg-emerald-600 text-white hover:bg-emerald-700"><Plus size={16} /> {shopDirectoryUi.addShopAction}</Button>
         </motion.header>
 
         {snapshot.error && <p role="status" className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">{snapshot.error}</p>}
 
-        <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
-          <div className="flex gap-1.5 overflow-x-auto pb-1">
+        <div className="space-y-2 rounded-2xl border border-slate-200 bg-white p-2.5 shadow-sm sm:p-3">
+          <div className="flex flex-nowrap gap-1.5 overflow-x-auto whitespace-nowrap pb-1">
             {shopCategories.map((item) => (
-              <button key={item} type="button" onClick={() => selectCategory(item)} aria-pressed={category === item} className={cn("shrink-0 rounded-full border px-3 py-1.5 text-xs font-medium transition", category === item ? "border-emerald-600 bg-emerald-600 text-white" : "border-slate-200 bg-white text-slate-700 hover:border-emerald-300 hover:bg-emerald-50")}>
+              <button key={item} type="button" onClick={() => selectCategory(item)} aria-pressed={category === item} className={cn("shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium transition", category === item ? "border-emerald-600 bg-emerald-600 text-white" : "border-slate-200 bg-white text-slate-700 hover:border-emerald-300 hover:bg-emerald-50")}>
                 {item}
               </button>
             ))}
           </div>
 
           {subcategoryOptions.length > 0 && (
-            <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-3">
+            <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-2">
               <span className="mr-1 text-xs font-medium text-slate-500">{shopDirectoryUi.subcategoryLabel}</span>
               <button type="button" onClick={() => setSubcategory("")} aria-pressed={!subcategory} className={cn("rounded-full px-3 py-1.5 text-xs font-medium", !subcategory ? "bg-emerald-50 text-emerald-800" : "bg-slate-100 text-slate-600")}>সবগুলো</button>
               {subcategoryOptions.map((item) => (
@@ -245,7 +276,7 @@ export function ShopDirectorySection({
             </div>
           )}
 
-          <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
+          <div className="flex flex-nowrap items-center gap-2 overflow-x-auto border-t border-slate-100 pt-2 pb-1 whitespace-nowrap">
             {shopDirectoryUi.statusFilters.map(({ id, label }) => {
               const isSelected = id === "all" ? !openOnly && !verifiedOnly && !featuredOnly
                 : id === "open" ? openOnly : id === "verified" ? verifiedOnly : featuredOnly;
@@ -253,37 +284,48 @@ export function ShopDirectorySection({
                 : id === "open" ? () => setOpenOnly((value) => !value)
                   : id === "verified" ? () => setVerifiedOnly((value) => !value)
                     : () => setFeaturedOnly((value) => !value);
-              return <button key={id} type="button" onClick={onClick} aria-pressed={isSelected} className={cn("rounded-full border px-3 py-1.5 text-xs font-medium", isSelected ? "border-emerald-600 bg-emerald-600 text-white" : "border-slate-200 text-slate-700")}>{label}</button>;
+              return <button key={id} type="button" onClick={onClick} aria-pressed={isSelected} className={cn("shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium", isSelected ? "border-emerald-600 bg-emerald-600 text-white" : "border-slate-200 text-slate-700 hover:border-emerald-300 hover:bg-emerald-50")}>{label}</button>;
             })}
-            <button type="button" onClick={resetFilters} className="rounded-full px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100">{shopDirectoryUi.resetFilters}</button>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
-            <ShopDirectoryQuickLocations onSelect={selectQuickLocation} />
-            <button type="button" aria-expanded={isAdvancedOpen} aria-controls="shop-location-filters" onClick={() => setIsAdvancedOpen((open) => !open)} className="inline-flex shrink-0 items-center gap-1 rounded-full bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-200">
-              {shopDirectoryUi.locationToggle} <ChevronDown size={14} className={cn("transition-transform", isAdvancedOpen && "rotate-180")} />
-            </button>
+            <ShopDirectoryQuickLocations
+              value={selectedArea}
+              onSelect={selectQuickLocation}
+              onAdvanced={() => setIsAdvancedOpen((open) => !open)}
+            />
+            {hasActiveFilters && (
+              <button type="button" onClick={resetFilters} className="shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100">
+                {shopDirectoryUi.resetFilters}
+              </button>
+            )}
           </div>
           <div id="shop-location-filters" hidden={!isAdvancedOpen}>
-            <LocationFields idPrefix="shop-filter-location" value={locationFilter} onChange={(location) => { setLocationFilter(location); setIsQuickLocationSelected(false); }} shops={snapshot.profiles} />
+            <LocationFields idPrefix="shop-filter-location" value={locationFilter} onChange={(location) => {
+              setLocationFilter(location);
+              setIsQuickLocationSelected(false);
+              setSelectedArea(Object.values(location).some(Boolean) ? "custom" : "all");
+            }} shops={snapshot.profiles} />
           </div>
         </div>
 
-        <div className="grid items-start gap-5 lg:grid-cols-12">
-          <main className="min-w-0 space-y-3 lg:col-span-8">
-            {category !== "সব ক্যাটাগরি" && (
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3" aria-live="polite">
-                <p className="text-sm font-medium text-emerald-900">
-                  সক্রিয় ক্যাটাগরি: <span className="font-bold">{category}</span>
-                </p>
-                <Button variant="outline" size="sm" onClick={resetFilters} className="border-emerald-600 bg-white text-emerald-700 hover:bg-emerald-100">
-                  সব দোকান দেখুন
-                </Button>
-              </div>
+        <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
+          <main className="min-w-0 space-y-2">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+              {category !== "সব ক্যাটাগরি" && (
+                <div className="flex flex-wrap items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-900" aria-live="polite">
+                  <p className="font-medium">সক্রিয় ক্যাটাগরি: <span className="font-bold">{category}</span></p>
+                  <button type="button" onClick={resetFilters} className="font-semibold text-emerald-700 underline-offset-2 hover:underline">সব দোকান দেখুন</button>
+                </div>
+              )}
+              <p aria-live="polite" className="text-xs text-slate-600">
+                {shopDirectoryUi.resultPrefix} <span className="font-bold text-slate-900">{visibleShops.length.toLocaleString("bn-BD")}</span>{shopDirectoryUi.resultSuffix}
+              </p>
+            </div>
+            {queryFallback && (
+              <p role="status" className="mb-2 rounded-xl border border-blue-100 bg-blue-50 px-3 py-2 text-xs leading-5 text-blue-800">
+                “{query}”-এর জন্য হুবহু তালিকা না পেয়ে {category}-এর সব দোকান দেখানো হচ্ছে।
+              </p>
             )}
-            <p aria-live="polite" className="text-sm text-slate-600">{shopDirectoryUi.resultPrefix} <span className="font-bold text-slate-900">{visibleShops.length.toLocaleString("bn-BD")}</span>{shopDirectoryUi.resultSuffix}</p>
             {visibleShops.length ? (
-              <motion.div layout className="space-y-3">
+              <motion.div layout className="space-y-2">
                 {visibleShops.map((shop) => (
                   <motion.div key={shop.id} layout initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
                     <ShopProfileCard shop={shop} currentTime={currentTime} canManage={shop.ownerId === activeOwner.id} onEdit={() => openEditProfile(shop)} onDelete={() => removeShop(shop)} onViewDetails={() => setDetailsShop(shop)} />
@@ -294,7 +336,7 @@ export function ShopDirectorySection({
               <ShopDirectoryEmptyState canShowAreaShops={Boolean(locationFilter.unionOrPourashava || locationFilter.upazila)} onReset={resetFilters} onShowAreaShops={showRemainingAreaShops} onAddShop={() => openNewProfile(locationFilter)} />
             )}
           </main>
-          <div className="lg:col-span-4">
+          <div className="w-full min-w-0 lg:w-80 lg:shrink-0">
             <ShopDirectorySidebar
               shops={snapshot.profiles}
               currentTime={currentTime}

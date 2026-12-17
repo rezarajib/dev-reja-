@@ -24,6 +24,7 @@ function normalize(value: string) {
 }
 
 function buildCategoryHref(category: (typeof categoriesData.iconGrid)[number], area: string) {
+  if (category.slug) return `/categories/${category.slug}`;
   if (category.route) return category.route;
   const params = new URLSearchParams();
   if (!category.isAll) params.set("category", category.name);
@@ -71,7 +72,7 @@ export function NavbarSearchBox({ initialQuery, area, open, onOpen, onClose, cla
 
   return (
     <div className={`relative ${className}`}>
-      <form onSubmit={submitSearch} role="search" className="flex h-11 items-center rounded-full border border-slate-300 bg-white shadow-sm transition focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-100">
+      <form onSubmit={submitSearch} role="search" className="flex h-10 min-w-0 items-center rounded-full border border-slate-300 bg-white shadow-sm transition focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-100">
         <Search size={17} className="ml-3 shrink-0 text-slate-400" />
         <input
           value={query}
@@ -83,7 +84,7 @@ export function NavbarSearchBox({ initialQuery, area, open, onOpen, onClose, cla
           role="combobox"
           aria-autocomplete="list"
           aria-haspopup="listbox"
-          className="h-full min-w-0 flex-1 bg-transparent px-2.5 text-sm text-slate-900 outline-none placeholder:text-slate-400"
+          className="h-full min-w-0 flex-1 bg-transparent px-2 text-sm text-slate-900 outline-none placeholder:text-slate-400"
           placeholder={siteConfig.brand.searchPlaceholder}
           aria-label="দোকান, পণ্য, ক্যাটাগরি বা মোড় খুঁজুন"
           aria-expanded={open}
@@ -94,7 +95,7 @@ export function NavbarSearchBox({ initialQuery, area, open, onOpen, onClose, cla
             <X size={16} />
           </button>
         )}
-        <button type="submit" aria-label="খুঁজুন" className="mr-1 inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-emerald-600 px-3 text-sm font-semibold text-white transition hover:bg-emerald-700 sm:px-4">
+        <button type="submit" aria-label="খুঁজুন" className="mr-1 inline-flex h-8 shrink-0 items-center gap-1 rounded-full bg-emerald-600 px-2.5 text-xs font-semibold text-white transition hover:bg-emerald-700 sm:px-3">
           <Search size={15} /><span className="hidden sm:inline">খুঁজুন</span>
         </button>
       </form>

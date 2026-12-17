@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { DirectoryDiscoverySection } from "@/components/sections/azahar-ecosystem/DirectoryDiscoverySection";
 import { ShopDirectorySection } from "@/components/sections/azahar-ecosystem/ShopDirectorySection";
 
 type ShopsSearchParams = Promise<Record<string, string | string[] | undefined>>;
@@ -13,7 +12,7 @@ function firstValue(value: string | string[] | undefined) {
 async function ShopsPageContent({ searchParams }: { searchParams: ShopsSearchParams }) {
   const params = await searchParams;
   const initialFilters = {
-    query: firstValue(params.query),
+    query: firstValue(params.query) || firstValue(params.q),
     area: firstValue(params.area) || "all",
     category: firstValue(params.category),
     subcategory: firstValue(params.subcategory),
@@ -25,7 +24,6 @@ async function ShopsPageContent({ searchParams }: { searchParams: ShopsSearchPar
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
       <Navbar key={pageKey} initialQuery={initialFilters.query} initialArea={initialFilters.area} />
       <main className="flex-1 pr-10 sm:pr-12">
-        <DirectoryDiscoverySection />
         <ShopDirectorySection key={pageKey} initialFilters={initialFilters} />
       </main>
       <Footer />

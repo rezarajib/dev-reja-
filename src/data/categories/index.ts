@@ -36,6 +36,7 @@ type CategoryShopRecord = {
   isOpen: boolean;
   openingHours: string;
   products: string[];
+  images?: string[];
   services: string[];
   tags: string[];
   serviceHighlights: string[];
@@ -88,6 +89,7 @@ function toShopProfile(shop: CategoryShopRecord): ShopProfile {
     isFeatured: shop.isFeatured,
     rating: shop.rating,
     reviewsCount: shop.reviewsCount,
+    images: shop.images ?? [],
     products: shop.products,
     services: shop.services,
     tags: shop.tags,

@@ -7,6 +7,7 @@ type IconGridRecord = {
   iconKey: string;
   color: string;
   route?: string;
+  slug?: string;
   bazaarFilter?: string;
   isAll?: boolean;
   subcategories?: { label: string; query: string; iconKey: string }[];
@@ -40,6 +41,7 @@ export const directoryCategories = iconGrid.map((item) => ({
   label: item.name,
   kind: item.route ? "anchor" : item.bazaarFilter ? "area" : item.isAll ? "all" : "shop",
   href: item.route,
+  slug: item.slug,
   query: item.bazaarFilter,
   ...(categoryStyles[item.color] ?? categoryStyles.slate),
 }));

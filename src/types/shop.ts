@@ -45,6 +45,7 @@ export interface ShopProfile extends ShopLocation {
   openingHours?: string;
   isVerified?: boolean;
   isFeatured?: boolean;
+  images?: string[];
   products?: string[];
   services?: string[];
   tags?: string[];

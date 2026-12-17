@@ -11,6 +11,158 @@
     "categoriesTitle": "জনপ্রিয় ক্যাটাগরি",
     "allCategoriesAction": "সব ক্যাটাগরি"
   },
+  "subCategoryPages": [
+    { "slug": "agri", "category": "কৃষি ও পাইকারি", "services": [
+      { "title": "সরিষা", "subtitle": "Mustard Seeds", "iconKey": "wheat" },
+      { "title": "তিল", "subtitle": "Sesame Seeds", "iconKey": "sprout" },
+      { "title": "ধান ও চাল", "subtitle": "Paddy & Rice", "iconKey": "grocery" },
+      { "title": "ডাল", "subtitle": "Lentils", "iconKey": "sprout" },
+      { "title": "ভুট্টা", "subtitle": "Maize", "iconKey": "wheat" },
+      { "title": "খৈল ও ভুষি", "subtitle": "Cattle Feed", "iconKey": "feed" },
+      { "title": "পাইকারি আড়ত", "subtitle": "Wholesale Depot", "iconKey": "wholesale" },
+      { "title": "সার ও বীজ", "subtitle": "Fertilizer & Seeds", "iconKey": "fertilizer" }
+    ] },
+    { "slug": "grocery", "category": "মুদি দোকান", "services": [
+      { "title": "চাল ও ডাল", "subtitle": "Rice & Pulses", "iconKey": "grocery" },
+      { "title": "তেল ও মশলা", "subtitle": "Oil & Spices", "iconKey": "oil" },
+      { "title": "আটা ও ময়দা", "subtitle": "Flour & Grains", "iconKey": "wheat" },
+      { "title": "চা ও চিনি", "subtitle": "Tea & Sugar", "iconKey": "tea" },
+      { "title": "স্টেশনারী", "subtitle": "Stationery Products", "iconKey": "stationery" },
+      { "title": "বেবি ফুড", "subtitle": "Baby Food & Milk", "iconKey": "baby" },
+      { "title": "প্রসাধন সামগ্রী", "subtitle": "Toiletries", "iconKey": "toiletries" },
+      { "title": "কনফেকশনারী", "subtitle": "Confectionery", "iconKey": "sweets" }
+    ] },
+    { "slug": "fashion", "category": "কাপড় ও ফ্যাশন", "services": [
+      { "title": "শাড়ি ও থ্রি-পিস", "subtitle": "Sarees & Three-Piece", "iconKey": "fashion" },
+      { "title": "পুরুষদের পোশাক", "subtitle": "Men's Clothing", "iconKey": "fashion" },
+      { "title": "শিশুদের পোশাক", "subtitle": "Kids' Clothing", "iconKey": "fashion" },
+      { "title": "দর্জি ও টেইলারিং", "subtitle": "Tailoring Services", "iconKey": "haircut" },
+      { "title": "কসমেটিক্স", "subtitle": "Cosmetics & Beauty", "iconKey": "toiletries" },
+      { "title": "জুতা ও স্যান্ডেল", "subtitle": "Shoes & Sandals", "iconKey": "fashion" },
+      { "title": "কাপড়ের দোকান", "subtitle": "Fabric Stores", "iconKey": "store" },
+      { "title": "ফ্যাশন এক্সেসরিজ", "subtitle": "Fashion Accessories", "iconKey": "sparkles" }
+    ] },
+    { "slug": "electronics", "category": "ইলেকট্রনিক্স", "services": [
+      { "title": "মোবাইল ফোন", "subtitle": "Mobile Phones", "iconKey": "smartphone" },
+      { "title": "কম্পিউটার ও ল্যাপটপ", "subtitle": "Computers & Laptops", "iconKey": "laptop" },
+      { "title": "টিভি ও মনিটর", "subtitle": "TVs & Monitors", "iconKey": "electronics" },
+      { "title": "ইলেকট্রনিক্স মেরামত", "subtitle": "Electronics Repair", "iconKey": "service" },
+      { "title": "ফ্রিজ ও হোম অ্যাপ্লায়েন্স", "subtitle": "Home Appliances", "iconKey": "hardDrive" },
+      { "title": "সিসিটিভি ও নিরাপত্তা", "subtitle": "CCTV & Security", "iconKey": "studio" },
+      { "title": "মোবাইল এক্সেসরিজ", "subtitle": "Mobile Accessories", "iconKey": "smartphone" },
+      { "title": "সাউন্ড সিস্টেম", "subtitle": "Audio & Sound Systems", "iconKey": "internet" }
+    ] },
+    { "slug": "hardware", "category": "হার্ডওয়্যার ও নির্মাণ", "services": [
+      { "title": "রড ও সিমেন্ট", "subtitle": "Rods & Cement", "iconKey": "hardware" },
+      { "title": "রং ও পেইন্ট", "subtitle": "Paints & Colors", "iconKey": "sparkles" },
+      { "title": "পাইপ ও স্যানিটারি", "subtitle": "Pipes & Sanitary", "iconKey": "service" },
+      { "title": "ইলেকট্রিক সরঞ্জাম", "subtitle": "Electrical Supplies", "iconKey": "electronics" },
+      { "title": "টাইলস ও পাথর", "subtitle": "Tiles & Stone", "iconKey": "grid" },
+      { "title": "কাঠ ও দরজা", "subtitle": "Timber & Doors", "iconKey": "hardware" },
+      { "title": "টুলস ও যন্ত্রপাতি", "subtitle": "Tools & Equipment", "iconKey": "wrench" },
+      { "title": "নির্মাণ সামগ্রী", "subtitle": "Building Materials", "iconKey": "wholesale" }
+    ] },
+    { "slug": "events", "category": "বিয়ে ও ইভেন্ট", "services": [
+      { "title": "বিয়ের সাজসজ্জা", "subtitle": "Wedding Decorations", "iconKey": "wedding" },
+      { "title": "কমিউনিটি সেন্টার", "subtitle": "Community Centers", "iconKey": "store" },
+      { "title": "ক্যাটারিং", "subtitle": "Event Catering", "iconKey": "grocery" },
+      { "title": "ফটোগ্রাফি", "subtitle": "Event Photography", "iconKey": "studio" },
+      { "title": "সাউন্ড ও লাইট", "subtitle": "Sound & Lighting", "iconKey": "electronics" },
+      { "title": "ফুল ও তোড়া", "subtitle": "Flowers & Bouquets", "iconKey": "sprout" },
+      { "title": "ইভেন্ট পরিকল্পনা", "subtitle": "Event Planning", "iconKey": "sparkles" },
+      { "title": "মঞ্চ ও প্যান্ডেল", "subtitle": "Stage & Canopy", "iconKey": "hardware" }
+    ] },
+    { "slug": "studio", "category": "স্টুডিও ও প্রিন্ট", "services": [
+      { "title": "ফটো স্টুডিও", "subtitle": "Photo Studio", "iconKey": "studio" },
+      { "title": "ফটোকপি ও প্রিন্ট", "subtitle": "Photocopy & Printing", "iconKey": "printer" },
+      { "title": "পাসপোর্ট ছবি", "subtitle": "Passport Photos", "iconKey": "studio" },
+      { "title": "ব্যানার ও সাইনবোর্ড", "subtitle": "Banners & Signboards", "iconKey": "printer" },
+      { "title": "ডিজাইন ও লেআউট", "subtitle": "Design & Layout", "iconKey": "sparkles" },
+      { "title": "লেমিনেশন", "subtitle": "Lamination Services", "iconKey": "receipt" },
+      { "title": "কম্পিউটার কম্পোজ", "subtitle": "Computer Composition", "iconKey": "laptop" },
+      { "title": "অনলাইন আবেদন", "subtitle": "Online Applications", "iconKey": "internet" }
+    ] },
+    { "slug": "bkash", "category": "বিকাশ ও এজেন্ট", "services": [
+      { "title": "বিকাশ ক্যাশ ইন", "subtitle": "bKash Cash In", "iconKey": "banking" },
+      { "title": "ক্যাশ আউট", "subtitle": "Cash Out Services", "iconKey": "banking" },
+      { "title": "নগদ ও রকেট", "subtitle": "Nagad & Rocket", "iconKey": "banking" },
+      { "title": "মোবাইল রিচার্জ", "subtitle": "Mobile Recharge", "iconKey": "smartphone" },
+      { "title": "বিদ্যুৎ বিল", "subtitle": "Utility Bill Payment", "iconKey": "receipt" },
+      { "title": "সিম ও সংযোগ", "subtitle": "SIM & Connections", "iconKey": "smartphone" },
+      { "title": "এজেন্ট ব্যাংকিং", "subtitle": "Agent Banking", "iconKey": "store" },
+      { "title": "মোবাইল ব্যাংকিং তথ্য", "subtitle": "Mobile Banking Help", "iconKey": "inquiry" }
+    ] },
+    { "slug": "services", "category": "মিস্ত্রি ও সার্ভিস", "services": [
+      { "title": "ইলেকট্রিশিয়ান", "subtitle": "Electrician Services", "iconKey": "electronics" },
+      { "title": "প্লাম্বার", "subtitle": "Plumbing Services", "iconKey": "wrench" },
+      { "title": "থাই গ্লাস ও স্টিল", "subtitle": "Thai Glass & Steel", "iconKey": "hardware" },
+      { "title": "কাঠমিস্ত্রি", "subtitle": "Carpenter Services", "iconKey": "hardware" },
+      { "title": "রাজমিস্ত্রি", "subtitle": "Masonry & Construction", "iconKey": "wholesale" },
+      { "title": "এসি ও ফ্রিজ সার্ভিস", "subtitle": "AC & Refrigerator Repair", "iconKey": "hardDrive" },
+      { "title": "টাইলস মিস্ত্রি", "subtitle": "Tiles Fitting Services", "iconKey": "grid" },
+      { "title": "রঙ মিস্ত্রি", "subtitle": "Painter & Decorator", "iconKey": "sparkles" }
+    ] },
+    { "slug": "other", "category": "অন্যান্য সেবা", "services": [
+      { "title": "স্থানীয় পরামর্শ", "subtitle": "Local Assistance", "iconKey": "inquiry" },
+      { "title": "বাড়ি ও সম্পত্তি", "subtitle": "Home & Property Help", "iconKey": "store" },
+      { "title": "দৈনন্দিন সেবা", "subtitle": "Everyday Services", "iconKey": "sparkles" },
+      { "title": "মেরামত সেবা", "subtitle": "Repair Services", "iconKey": "wrench" }
+    ] },
+    { "slug": "pharmacy", "category": "ফার্মেসি ও চিকিৎসা", "services": [
+      { "title": "ফার্মেসি", "subtitle": "Pharmacy & Medicines", "iconKey": "pharmacy" },
+      { "title": "পল্লী চিকিৎসক", "subtitle": "Rural Medical Practitioners", "iconKey": "inquiry" },
+      { "title": "প্রাথমিক চিকিৎসা", "subtitle": "First Aid Services", "iconKey": "pharmacy" },
+      { "title": "মা ও শিশু স্বাস্থ্য", "subtitle": "Mother & Child Health", "iconKey": "heart" },
+      { "title": "ডায়াগনস্টিক সেবা", "subtitle": "Diagnostic Services", "iconKey": "studio" },
+      { "title": "চিকিৎসকের পরামর্শ", "subtitle": "Doctor Consultation", "iconKey": "inquiry" }
+    ] },
+    { "slug": "transport", "category": "ভ্যান ও পরিবহন", "services": [
+      { "title": "ভ্যান ভাড়া", "subtitle": "Van Rental", "iconKey": "transport" },
+      { "title": "মালামাল পরিবহন", "subtitle": "Goods Transportation", "iconKey": "wholesale" },
+      { "title": "পিকআপ ভাড়া", "subtitle": "Pickup Rental", "iconKey": "transport" },
+      { "title": "স্থানীয় যাতায়াত", "subtitle": "Local Transport", "iconKey": "transport" },
+      { "title": "কুরিয়ার ও পার্সেল", "subtitle": "Courier & Parcel", "iconKey": "receipt" },
+      { "title": "কৃষিপণ্য পরিবহন", "subtitle": "Agro Product Transport", "iconKey": "wheat" }
+    ] },
+    { "slug": "internet", "category": "ডিশ ও ইন্টারনেট", "services": [
+      { "title": "ইন্টারনেট সংযোগ", "subtitle": "Internet Connection", "iconKey": "internet" },
+      { "title": "ডিশ টিভি", "subtitle": "Dish TV Connection", "iconKey": "electronics" },
+      { "title": "রাউটার ও নেটওয়ার্ক", "subtitle": "Router & Networking", "iconKey": "internet" },
+      { "title": "সংযোগ মেরামত", "subtitle": "Connection Repair", "iconKey": "wrench" },
+      { "title": "মাসিক বিল", "subtitle": "Monthly Bill Payment", "iconKey": "receipt" },
+      { "title": "নতুন সংযোগ", "subtitle": "New Connections", "iconKey": "smartphone" }
+    ] },
+    { "slug": "education", "category": "শিক্ষা প্রতিষ্ঠান", "services": [
+      { "title": "স্কুল ও কলেজ", "subtitle": "Schools & Colleges", "iconKey": "education" },
+      { "title": "কোচিং সেন্টার", "subtitle": "Coaching Centers", "iconKey": "bookOpen" },
+      { "title": "মাদ্রাসা", "subtitle": "Madrasas", "iconKey": "education" },
+      { "title": "কম্পিউটার প্রশিক্ষণ", "subtitle": "Computer Training", "iconKey": "laptop" },
+      { "title": "শিশু শিক্ষা", "subtitle": "Early Childhood Education", "iconKey": "bookOpen" },
+      { "title": "শিক্ষা উপকরণ", "subtitle": "Educational Supplies", "iconKey": "grocery" }
+    ] },
+    { "slug": "restaurant", "category": "হোটেল ও রেস্তোরাঁ", "services": [
+      { "title": "ভাত ও তরকারি", "subtitle": "Rice & Curries", "iconKey": "grocery" },
+      { "title": "বিরিয়ানি ও পোলাও", "subtitle": "Biryani & Pulao", "iconKey": "wheat" },
+      { "title": "চা-নাস্তা ও স্ন্যাক্স", "subtitle": "Tea & Snacks", "iconKey": "tea" },
+      { "title": "ফাস্ট ফুড", "subtitle": "Fast Food", "iconKey": "grocery" },
+      { "title": "মিষ্টি ও দই", "subtitle": "Sweets & Curd", "iconKey": "sweets" },
+      { "title": "ক্যাটারিং সার্ভিস", "subtitle": "Catering Services", "iconKey": "wholesale" }
+    ] },
+    { "slug": "salon", "category": "সেলুন ও পার্লার", "services": [
+      { "title": "চুল কাটা", "subtitle": "Hair Cut Services", "iconKey": "haircut" },
+      { "title": "ফেসিয়াল", "subtitle": "Beauty Parlours For Facial", "iconKey": "facial" },
+      { "title": "মেনিকিউর", "subtitle": "Nail Treatment Services", "iconKey": "manicure" },
+      { "title": "পেডিকিউর", "subtitle": "Beauty Parlours For Pedicure", "iconKey": "pedicure" },
+      { "title": "হেয়ার কালার", "subtitle": "Hair Color & Care", "iconKey": "hairColor" },
+      { "title": "থ্রেডিং", "subtitle": "Threading Services", "iconKey": "threading" },
+      { "title": "হেয়ার স্টাইলিং", "subtitle": "Hair Stylists", "iconKey": "hairStyling" },
+      { "title": "ওয়াক্সিং", "subtitle": "Beauty Parlours For Waxing", "iconKey": "waxing" },
+      { "title": "ব্রাইডাল মেকআপ", "subtitle": "Bridal Makeup Artists", "iconKey": "bridal" },
+      { "title": "পার্টি মেকআপ", "subtitle": "Party Makeup Artists", "iconKey": "partyMakeup" },
+      { "title": "হেয়ার স্ট্রেটনিং", "subtitle": "Hair Straightening & Treatment", "iconKey": "straightening" },
+      { "title": "নেইল এক্সটেনশন", "subtitle": "Nail Extension Services", "iconKey": "nails" }
+    ] }
+  ],
   "heroCards": [
     {
       "id": "hero-agro",
@@ -66,25 +218,25 @@
     }
   ],
   "iconGrid": [
-    { "id": "cat-agro", "name": "কৃষি ও পাইকারি", "iconKey": "agro", "color": "emerald" },
-    { "id": "cat-grocery", "name": "মুদি দোকান", "iconKey": "grocery", "color": "amber" },
-    { "id": "cat-fashion", "name": "কাপড় ও ফ্যাশন", "iconKey": "fashion", "color": "blue" },
-    { "id": "cat-electronics", "name": "ইলেকট্রনিক্স", "iconKey": "electronics", "color": "sky" },
-    { "id": "cat-hardware", "name": "হার্ডওয়্যার ও নির্মাণ", "iconKey": "hardware", "color": "orange" },
-    { "id": "cat-wedding", "name": "বিয়ে ও ইভেন্ট", "iconKey": "wedding", "color": "violet" },
-    { "id": "cat-studio", "name": "স্টুডিও ও প্রিন্ট", "iconKey": "studio", "color": "indigo" },
-    { "id": "cat-banking", "name": "বিকাশ ও এজেন্ট", "iconKey": "banking", "color": "purple" },
-    { "id": "cat-service", "name": "মিস্ত্রি ও সার্ভিস", "iconKey": "service", "color": "cyan" },
-    { "id": "cat-other", "name": "অন্যান্য সেবা", "iconKey": "other", "color": "slate" },
-    { "id": "cat-pharmacy", "name": "ফার্মেসি ও চিকিৎসা", "iconKey": "pharmacy", "color": "teal" },
-    { "id": "cat-transport", "name": "ভ্যান ও পরিবহন", "iconKey": "transport", "color": "lime" },
-    { "id": "cat-internet", "name": "ডিশ ও ইন্টারনেট", "iconKey": "internet", "color": "blue" },
-    { "id": "cat-education", "name": "শিক্ষা প্রতিষ্ঠান", "iconKey": "education", "color": "violet" },
+    { "id": "cat-agro", "slug": "agri", "name": "কৃষি ও পাইকারি", "iconKey": "agro", "color": "emerald" },
+    { "id": "cat-grocery", "slug": "grocery", "name": "মুদি দোকান", "iconKey": "grocery", "color": "amber" },
+    { "id": "cat-fashion", "slug": "fashion", "name": "কাপড় ও ফ্যাশন", "iconKey": "fashion", "color": "blue" },
+    { "id": "cat-electronics", "slug": "electronics", "name": "ইলেকট্রনিক্স", "iconKey": "electronics", "color": "sky" },
+    { "id": "cat-hardware", "slug": "hardware", "name": "হার্ডওয়্যার ও নির্মাণ", "iconKey": "hardware", "color": "orange" },
+    { "id": "cat-wedding", "slug": "events", "name": "বিয়ে ও ইভেন্ট", "iconKey": "wedding", "color": "violet" },
+    { "id": "cat-studio", "slug": "studio", "name": "স্টুডিও ও প্রিন্ট", "iconKey": "studio", "color": "indigo" },
+    { "id": "cat-banking", "slug": "bkash", "name": "বিকাশ ও এজেন্ট", "iconKey": "banking", "color": "purple" },
+    { "id": "cat-service", "slug": "services", "name": "মিস্ত্রি ও সার্ভিস", "iconKey": "service", "color": "cyan" },
+    { "id": "cat-other", "slug": "other", "name": "অন্যান্য সেবা", "iconKey": "other", "color": "slate" },
+    { "id": "cat-pharmacy", "slug": "pharmacy", "name": "ফার্মেসি ও চিকিৎসা", "iconKey": "pharmacy", "color": "teal" },
+    { "id": "cat-transport", "slug": "transport", "name": "ভ্যান ও পরিবহন", "iconKey": "transport", "color": "lime" },
+    { "id": "cat-internet", "slug": "internet", "name": "ডিশ ও ইন্টারনেট", "iconKey": "internet", "color": "blue" },
+    { "id": "cat-education", "slug": "education", "name": "শিক্ষা প্রতিষ্ঠান", "iconKey": "education", "color": "violet" },
     { "id": "cat-rates", "name": "বাজার দর", "iconKey": "rates", "color": "emerald", "route": "/market-rates" },
     { "id": "cat-memo", "name": "মেমো এন্ট্রি", "iconKey": "memo", "color": "blue", "route": "/memo" },
     { "id": "cat-recent-memo", "name": "সাম্প্রতিক মেমো", "iconKey": "recentMemo", "color": "indigo", "route": "/memos" },
-    { "id": "cat-restaurant", "name": "হোটেল ও রেস্তোরাঁ", "iconKey": "restaurant", "color": "amber" },
-    { "id": "cat-salon", "name": "সেলুন ও পার্লার", "iconKey": "salon", "color": "sky" },
+    { "id": "cat-restaurant", "slug": "restaurant", "name": "হোটেল ও রেস্তোরাঁ", "iconKey": "restaurant", "color": "amber" },
+    { "id": "cat-salon", "slug": "salon", "name": "সেলুন ও পার্লার", "iconKey": "salon", "color": "sky" },
     { "id": "cat-all", "name": "সব ক্যাটাগরি", "iconKey": "all", "color": "blue", "isAll": true }
   ],
   "areas": [

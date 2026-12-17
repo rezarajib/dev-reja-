@@ -72,6 +72,7 @@ function parseProfiles(value: unknown): ShopProfile[] | null {
       facebookHandle: typeof item.facebookHandle === "string" ? item.facebookHandle : "",
       isVerified: typeof item.isVerified === "boolean" ? item.isVerified : seed?.isVerified ?? item.isVerifiedOwner === true,
       isFeatured: typeof item.isFeatured === "boolean" ? item.isFeatured : seed?.isFeatured ?? false,
+      images: isStringArray(item.images) ? item.images : seed?.images ?? [],
       isVerifiedOwner: typeof item.isVerifiedOwner === "boolean" ? item.isVerifiedOwner : item.id === allCategoryShops[0]?.id,
       note: item.note,
       description: typeof item.description === "string" ? item.description : seed?.description ?? item.note,
