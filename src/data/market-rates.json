@@ -1,0 +1,108 @@
+{
+  "updatedAt": "2026-12-16T20:13:42+06:00",
+  "unitConversions": {
+    "kilogramsPerMaund": 40,
+    "kilogramsPerSack": 50
+  },
+  "rates": [
+    {
+      "commodity": "সরিষা",
+      "unit": "মণ",
+      "ratePerMaund": 3180,
+      "ratePerKg": 79.5,
+      "minRatePerMaund": 3090,
+      "maxRatePerMaund": 3250,
+      "observations": 4,
+      "updatedAt": "2026-12-14T11:00:00.000Z",
+      "source": "ডেমো মেমো ডেটা"
+    },
+    {
+      "commodity": "ধান",
+      "unit": "মণ",
+      "ratePerMaund": 1420,
+      "ratePerKg": 35.5,
+      "minRatePerMaund": 1370,
+      "maxRatePerMaund": 1450,
+      "observations": 4,
+      "updatedAt": "2026-12-14T10:00:00.000Z",
+      "source": "ডেমো মেমো ডেটা"
+    },
+    {
+      "commodity": "চাল",
+      "unit": "মণ",
+      "ratePerMaund": 2280,
+      "ratePerKg": 57,
+      "minRatePerMaund": 2224,
+      "maxRatePerMaund": 2336,
+      "observations": 4,
+      "updatedAt": "2026-12-14T09:00:00.000Z",
+      "source": "ডেমো মেমো ডেটা"
+    },
+    {
+      "commodity": "মসুর ডাল",
+      "unit": "মণ",
+      "ratePerMaund": 3344,
+      "ratePerKg": 83.6,
+      "minRatePerMaund": 3240,
+      "maxRatePerMaund": 3416,
+      "observations": 3,
+      "updatedAt": "2026-12-14T06:00:00.000Z",
+      "source": "ডেমো মেমো ডেটা"
+    },
+    {
+      "commodity": "গম",
+      "unit": "মণ",
+      "ratePerMaund": 1580,
+      "ratePerKg": 39.5,
+      "minRatePerMaund": 1580,
+      "maxRatePerMaund": 1580,
+      "observations": 1,
+      "updatedAt": "2026-12-11T22:00:00.000Z",
+      "source": "ডেমো মেমো ডেটা"
+    },
+    {
+      "commodity": "ভুট্টা",
+      "unit": "মণ",
+      "ratePerMaund": 1260,
+      "ratePerKg": 31.5,
+      "minRatePerMaund": 1210,
+      "maxRatePerMaund": 1320,
+      "observations": 3,
+      "updatedAt": "2026-12-14T07:00:00.000Z",
+      "source": "ডেমো মেমো ডেটা"
+    },
+    {
+      "commodity": "তিল",
+      "unit": "মণ",
+      "ratePerMaund": 5120,
+      "ratePerKg": 128,
+      "minRatePerMaund": 4980,
+      "maxRatePerMaund": 5200,
+      "observations": 4,
+      "updatedAt": "2026-12-14T08:00:00.000Z",
+      "source": "ডেমো মেমো ডেটা"
+    },
+    {
+      "commodity": "সরিষার তেল",
+      "unit": "কেজি",
+      "ratePerMaund": null,
+      "ratePerKg": null,
+      "minRatePerMaund": null,
+      "maxRatePerMaund": null,
+      "observations": 0,
+      "updatedAt": null,
+      "source": "স্থানীয় দর সংগ্রহাধীন"
+    },
+    {
+      "commodity": "কালোজিরা",
+      "unit": "মণ",
+      "ratePerMaund": 12400,
+      "ratePerKg": 310,
+      "minRatePerMaund": 12400,
+      "maxRatePerMaund": 12400,
+      "observations": 1,
+      "updatedAt": "2026-12-11T20:00:00.000Z",
+      "source": "ডেমো মেমো ডেটা"
+    }
+  ]
+}

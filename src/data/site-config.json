@@ -1,0 +1,33 @@
+{
+  "brand": {
+    "name": "AZAHAR Ecosystem",
+    "locality": "তোরাপগঞ্জ বাজার ও মোড় · কাতুলী · টাঙ্গাইল সদর",
+    "searchPlaceholder": "দোকান, পণ্য, ক্যাটাগরি বা মোড় খুঁজুন...",
+    "description": "তোরাপগঞ্জ, কাতুলী ও টাঙ্গাইলের দোকান, কৃষি বাজার দর এবং মেমো এন্ট্রির স্থানীয় ডিজিটাল প্ল্যাটফর্ম।"
+  },
+  "defaultOwner": {
+    "id": "owner-azahar",
+    "ownerName": "মোঃ আজাহার আলী",
+    "shopName": "মেসার্স আজাহার ব্যাপারী"
+  },
+  "navigation": [
+    { "label": "বাজার দর", "href": "/market-rates" },
+    { "label": "মেমো এন্ট্রি", "href": "/memo" },
+    { "label": "সাম্প্রতিক মেমো", "href": "/memos" }
+  ],
+  "listingCta": "ফ্রি লিস্টিং / দোকান যোগ করুন",
+  "topPicksLimit": 4,
+  "floatingTabs": [
+    { "label": "ফ্রি লিস্টিং", "href": "/shops?addShop=1", "iconKey": "plus" },
+    { "label": "বিজ্ঞাপন দিন", "href": "/shops?addShop=1&listingType=advertisement", "iconKey": "megaphone" }
+  ],
+  "footer": {
+    "emergencyContacts": [
+      { "label": "জাতীয় জরুরি সেবা", "number": "999" },
+      { "label": "ফায়ার সার্ভিস", "number": "102" },
+      { "label": "স্বাস্থ্য বাতায়ন", "number": "16263" }
+    ],
+    "areas": ["তোরাপগঞ্জ বাজার", "কাতুলী ইউনিয়ন", "চৌবাড়িয়া", "টাঙ্গাইল সদর"],
+    "copyright": "© 2026 AZAHAR Ecosystem. সর্বস্বত্ব সংরক্ষিত।"
+  }
+}

@@ -1,0 +1,48 @@
+[
+  {
+    "id": "shop-biye-bazar-torapgonj",
+    "ownerId": "owner-shamim-al-mamun",
+    "name": "বিয়ে বাজার (Biye Bazar)",
+    "owner": "Shamim Al-Mamun",
+    "category": "বিয়ে ও ইভেন্ট",
+    "subcategory": "বিয়ের সামগ্রী ও ইভেন্ট",
+    "area": "তোরাপগঞ্জ বাজার",
+    "bazaar": "তোরাপগঞ্জ বাজার",
+    "location": {
+      "division": "ঢাকা",
+      "district": "টাঙ্গাইল",
+      "upazila": "টাঙ্গাইল সদর",
+      "areaType": "ইউনিয়ন",
+      "unionOrPourashava": "কাতুলী ইউনিয়ন",
+      "landmark": "তোরাপগঞ্জ বাজার",
+      "wardNo": ""
+    },
+    "phone": "01767922366",
+    "whatsapp": "01767922366",
+    "facebookHandle": "",
+    "rating": null,
+    "reviewsCount": 0,
+    "isVerified": true,
+    "isFeatured": false,
+    "isOpen": true,
+    "openingHours": "সকাল ৯টা – রাত ৯টা",
+    "products": [
+      "বিয়ের সাজসজ্জা",
+      "বিয়ের উপহার ও সামগ্রী"
+    ],
+    "services": [
+      "বিয়ের সামগ্রী সরবরাহ"
+    ],
+    "tags": [
+      "তোরাপগঞ্জ বাজার",
+      "বিয়ে বাজার",
+      "বিয়ের সামগ্রী"
+    ],
+    "serviceHighlights": [
+      "বিয়ের প্রয়োজনীয় সামগ্রী",
+      "সরাসরি যোগাযোগ ও অর্ডার"
+    ],
+    "description": "ঢাকা বিভাগের টাঙ্গাইল সদরের কাতুলী ইউনিয়নের তোরাপগঞ্জ বাজারে বিয়ের প্রয়োজনীয় সকল সামগ্রী ও সাজসজ্জার জন্য যোগাযোগ করুন।",
+    "updatedAt": "2026-12-16T22:57:00+06:00"
+  }
+]

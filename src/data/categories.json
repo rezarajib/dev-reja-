@@ -1,0 +1,153 @@
+{
+  "hero": {
+    "locality": "ঢাকা · টাঙ্গাইল সদর · কাতুলী ইউনিয়ন",
+    "title": "ঢাকা · টাঙ্গাইল সদর · কাতুলী ইউনিয়ন — তোরাপগঞ্জ বাজার ও তোরাপগঞ্জ মোড়ের ডিজিটাল ডিরেক্টরি",
+    "description": "বিশ্বস্ত স্থানীয় দোকান, পণ্য ও সেবা খুঁজুন এবং সরাসরি যোগাযোগ করুন।",
+    "primaryAction": "দোকান ও সেবা খুঁজুন",
+    "listingAction": "ফ্রি লিস্টিং"
+  },
+  "homeSections": {
+    "browseEyebrow": "ক্যাটাগরি অনুযায়ী",
+    "categoriesTitle": "জনপ্রিয় ক্যাটাগরি",
+    "allCategoriesAction": "সব ক্যাটাগরি"
+  },
+  "heroCards": [
+    {
+      "id": "hero-agro",
+      "title": "কৃষি ও পাইকারি",
+      "subtitle": "সরিষা, ধান-চাল ও আড়ত",
+      "categoryFilter": "কৃষি ও পাইকারি",
+      "iconKey": "agro",
+      "accentColor": "emerald"
+    },
+    {
+      "id": "hero-repairs",
+      "title": "মিস্ত্রি ও সার্ভিস",
+      "subtitle": "স্টীল, থাই গ্লাস ও কাজ",
+      "categoryFilter": "মিস্ত্রি ও সার্ভিস",
+      "iconKey": "service",
+      "accentColor": "blue"
+    },
+    {
+      "id": "hero-grocery",
+      "title": "মুদি ও স্টেশনারী",
+      "subtitle": "চাল-ডাল ও দৈনন্দিন পণ্য",
+      "categoryFilter": "মুদি দোকান",
+      "iconKey": "grocery",
+      "accentColor": "indigo"
+    },
+    {
+      "id": "hero-telecom",
+      "title": "বিকাশ ও টেলিকম",
+      "subtitle": "বিকাশ, নগদ ও রিচার্জ",
+      "categoryFilter": "বিকাশ ও এজেন্ট",
+      "iconKey": "banking",
+      "accentColor": "teal"
+    }
+  ],
+  "showcaseGroups": [
+    {
+      "title": "কৃষি ও পাইকারি আড়ত",
+      "category": "কৃষি ও পাইকারি",
+      "items": [
+        { "label": "সরিষা ও তেল", "category": "কৃষি ও পাইকারি", "query": "সরিষা", "iconKey": "agro" },
+        { "label": "ধান ও চাল", "category": "মুদি দোকান", "query": "ধান চাল", "iconKey": "grocery" },
+        { "label": "সার ও বীজ", "category": "কৃষি ও পাইকারি", "query": "সার বীজ", "iconKey": "sprout" }
+      ]
+    },
+    {
+      "title": "দৈনন্দিন সেবা ও ব্যবসা",
+      "category": "মুদি দোকান",
+      "items": [
+        { "label": "মুদি ও স্টেশনারী", "category": "মুদি দোকান", "query": "মুদি", "iconKey": "grocery" },
+        { "label": "ফার্মেসি ও চিকিৎসা", "category": "ফার্মেসি ও চিকিৎসা", "query": "ঔষধ", "iconKey": "pharmacy" },
+        { "label": "ইলেকট্রিশিয়ান ও মিস্ত্রি", "category": "মিস্ত্রি ও সার্ভিস", "query": "ইলেকট্রিক", "iconKey": "service" }
+      ]
+    }
+  ],
+  "iconGrid": [
+    { "id": "cat-agro", "name": "কৃষি ও পাইকারি", "iconKey": "agro", "color": "emerald" },
+    { "id": "cat-grocery", "name": "মুদি দোকান", "iconKey": "grocery", "color": "amber" },
+    { "id": "cat-fashion", "name": "কাপড় ও ফ্যাশন", "iconKey": "fashion", "color": "blue" },
+    { "id": "cat-electronics", "name": "ইলেকট্রনিক্স", "iconKey": "electronics", "color": "sky" },
+    { "id": "cat-hardware", "name": "হার্ডওয়্যার ও নির্মাণ", "iconKey": "hardware", "color": "orange" },
+    { "id": "cat-wedding", "name": "বিয়ে ও ইভেন্ট", "iconKey": "wedding", "color": "violet" },
+    { "id": "cat-studio", "name": "স্টুডিও ও প্রিন্ট", "iconKey": "studio", "color": "indigo" },
+    { "id": "cat-banking", "name": "বিকাশ ও এজেন্ট", "iconKey": "banking", "color": "purple" },
+    { "id": "cat-service", "name": "মিস্ত্রি ও সার্ভিস", "iconKey": "service", "color": "cyan" },
+    { "id": "cat-other", "name": "অন্যান্য সেবা", "iconKey": "other", "color": "slate" },
+    { "id": "cat-pharmacy", "name": "ফার্মেসি ও চিকিৎসা", "iconKey": "pharmacy", "color": "teal" },
+    { "id": "cat-transport", "name": "ভ্যান ও পরিবহন", "iconKey": "transport", "color": "lime" },
+    { "id": "cat-internet", "name": "ডিশ ও ইন্টারনেট", "iconKey": "internet", "color": "blue" },
+    { "id": "cat-education", "name": "শিক্ষা প্রতিষ্ঠান", "iconKey": "education", "color": "violet" },
+    { "id": "cat-rates", "name": "বাজার দর", "iconKey": "rates", "color": "emerald", "route": "/market-rates" },
+    { "id": "cat-memo", "name": "মেমো এন্ট্রি", "iconKey": "memo", "color": "blue", "route": "/memo" },
+    { "id": "cat-recent-memo", "name": "সাম্প্রতিক মেমো", "iconKey": "recentMemo", "color": "indigo", "route": "/memos" },
+    { "id": "cat-restaurant", "name": "হোটেল ও রেস্তোরাঁ", "iconKey": "restaurant", "color": "amber" },
+    { "id": "cat-salon", "name": "সেলুন ও পার্লার", "iconKey": "salon", "color": "sky" },
+    { "id": "cat-all", "name": "সব ক্যাটাগরি", "iconKey": "all", "color": "blue", "isAll": true }
+  ],
+  "areas": [
+    { "value": "all", "label": "তোরাপগঞ্জ বাজার ও মোড়, কাতুলী, টাঙ্গাইল সদর", "quickLabel": "সব এলাকা", "location": null },
+    {
+      "value": "torapgonj-market",
+      "label": "তোরাপগঞ্জ বাজার",
+      "quickLabel": "তোরাপগঞ্জ বাজার",
+      "location": { "division": "ঢাকা", "district": "টাঙ্গাইল", "upazila": "টাঙ্গাইল সদর", "areaType": "ইউনিয়ন", "unionOrPourashava": "কাতুলী ইউনিয়ন", "wardNo": "", "bazaarName": "তোরাপগঞ্জ বাজার" }
+    },
+    {
+      "value": "torapgonj-mor",
+      "label": "তোরাপগঞ্জ মোড়",
+      "quickLabel": "তোরাপগঞ্জ মোড়",
+      "location": { "division": "ঢাকা", "district": "টাঙ্গাইল", "upazila": "টাঙ্গাইল সদর", "areaType": "ইউনিয়ন", "unionOrPourashava": "কাতুলী ইউনিয়ন", "wardNo": "", "bazaarName": "তোরাপগঞ্জ স্কুল মোড়" }
+    },
+    {
+      "value": "katuli",
+      "label": "কাতুলী ইউনিয়ন",
+      "quickLabel": "কাতুলী ইউনিয়ন",
+      "location": { "division": "ঢাকা", "district": "টাঙ্গাইল", "upazila": "টাঙ্গাইল সদর", "areaType": "ইউনিয়ন", "unionOrPourashava": "কাতুলী ইউনিয়ন", "wardNo": "", "bazaarName": "" }
+    },
+    {
+      "value": "tangail-sadar",
+      "label": "টাঙ্গাইল সদর",
+      "quickLabel": "টাঙ্গাইল সদর",
+      "location": { "division": "ঢাকা", "district": "টাঙ্গাইল", "upazila": "টাঙ্গাইল সদর", "areaType": "", "unionOrPourashava": "", "wardNo": "", "bazaarName": "" }
+    }
+  ],
+  "ecosystemOverview": {
+    "title": "AZAHAR অল-ইন-ওয়ান ইকোসিস্টেম",
+    "directoryCategories": ["মুদি দোকান", "ফার্মেসি ও চিকিৎসা", "বিকাশ ও এজেন্ট", "কৃষি ও পাইকারি", "হার্ডওয়্যার ও নির্মাণ"],
+    "directoryDescription": "কাছের দোকান, পণ্য ও সেবা সহজে খুঁজুন",
+    "rateCommodities": ["সরিষা", "ধান", "তিল"],
+    "memoFeatures": ["মেমো এন্ট্রি", "নগদ ও বাকি হিসাব", "সাম্প্রতিক লেনদেন"]
+  },
+  "shopDirectoryUi": {
+    "breadcrumb": ["হোম", "ঢাকা", "টাঙ্গাইল সদর", "কাতুলী", "দোকান ও সেবা"],
+    "pageTitle": "দোকান ও সেবা খুঁজুন",
+    "addShopAction": "দোকান যোগ করুন",
+    "subcategoryLabel": "উপ-ক্যাটাগরি",
+    "statusFilters": [
+      { "id": "all", "label": "সবগুলো" },
+      { "id": "open", "label": "এখন খোলা" },
+      { "id": "verified", "label": "ভেরিফায়েড" },
+      { "id": "featured", "label": "ফিচার্ড" }
+    ],
+    "resetFilters": "ফিল্টার রিসেট",
+    "locationToggle": "লোকেশন ফিল্টার",
+    "resultPrefix": "মোট",
+    "resultSuffix": "টি দোকান / সেবা পাওয়া গেছে"
+  },
+  "inquiryQuestions": [
+    "এই পণ্য/সেবাটি আছে কি?",
+    "আজকের রেট বা চার্জ কত?",
+    "দোকান কি এখন খোলা?"
+  ],
+  "legacyCategories": {
+    "ফার্মেসি": "ফার্মেসি ও চিকিৎসা",
+    "বিকাশ ও মোবাইল ব্যাংকিং": "বিকাশ ও এজেন্ট",
+    "ক্যাবল ও ইন্টারনেট": "ডিশ ও ইন্টারনেট",
+    "ইলেকট্রনিক্স ও হার্ডওয়্যার": "ইলেকট্রনিক্স",
+    "ইলেকট্রনিক্স ও হার্ডওয়ার": "ইলেকট্রনিক্স",
+    "শিক্ষা ও প্রতিষ্ঠান": "শিক্ষা প্রতিষ্ঠান"
+  }
+}

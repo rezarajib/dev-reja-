@@ -1,0 +1,11 @@
+{
+  "defaultCommodity": "সরিষা",
+  "defaultPaymentChoice": "নগদ",
+  "quickProducts": ["সরিষা", "তিল", "ধান", "চাল", "গম", "ভুট্টা", "ডাল", "সরিষার তেল"],
+  "conditions": ["শুকনা", "ভেজা / কাঁচা", "নতুন ফসল", "পুরনো স্টক"],
+  "units": ["মণ", "কেজি", "বস্তা"],
+  "rateUnits": ["মণ", "কেজি"],
+  "paymentChoices": ["নগদ", "বাকি", "আংশিক"],
+  "memoScopes": ["সব মেমো", "আমার মেমো"],
+  "allProductsLabel": "সব পণ্য"
+}

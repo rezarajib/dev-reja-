@@ -19,6 +19,7 @@
       }
     ],
     "paths": {
+      "@/data/categories": ["./src/data/categories/index.ts"],
       "@/*": ["./src/*"]
     }
   },
